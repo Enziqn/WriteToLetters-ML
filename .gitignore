@@ -1,0 +1,12 @@
+# Visual Studio and CMake
+/.vs/
+/out/
+/build/
+/CMakeUserPresets.json
+*.user
+*.suo
+
+# Downloaded datasets and local training runs
+/data/
+/models/*
+!/models/compact.bin
