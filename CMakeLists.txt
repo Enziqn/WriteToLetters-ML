@@ -12,23 +12,32 @@ endif()
 project ("EMNIST Project")
 
 add_library(EMNISTCore STATIC
-  DataManip.cpp DataManip.h
-  LayerData.h
-  Activation.cpp Activation.h
-  Backprop.cpp Backprop.h
-  ConvNN.cpp ConvNN.h ConvTraining.cpp
-  LetterCanvas.cpp LetterCanvas.h
-  Model.cpp Model.h
-  StandardNN.cpp StandardNN.h)
+  src/Activation.cpp
+  src/Backprop.cpp
+  src/ConvNN.cpp
+  src/ConvTraining.cpp
+  src/DataManip.cpp
+  src/LetterCanvas.cpp
+  src/Model.cpp
+  src/StandardNN.cpp
+  include/Activation.h
+  include/Backprop.h
+  include/ConvNN.h
+  include/DataManip.h
+  include/LayerData.h
+  include/LetterCanvas.h
+  include/Model.h
+  include/StandardNN.h)
+target_include_directories(EMNISTCore PUBLIC include)
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   target_compile_features(EMNISTCore PUBLIC cxx_std_20)
 endif()
 
-add_executable(CMakeTarget "EMNIST Project.cpp" "EMNIST Project.h")
+add_executable(CMakeTarget src/main.cpp include/ModelPresets.h)
 target_link_libraries(CMakeTarget PRIVATE EMNISTCore)
 if(WIN32)
-  target_sources(CMakeTarget PRIVATE LetterPad.cpp LetterPad.h)
+  target_sources(CMakeTarget PRIVATE src/LetterPad.cpp include/LetterPad.h)
   target_link_libraries(CMakeTarget PRIVATE user32 gdi32 dwmapi)
 endif()
 target_compile_definitions(CMakeTarget PRIVATE
@@ -37,7 +46,7 @@ target_compile_definitions(CMakeTarget PRIVATE
 
 include(CTest)
 if(BUILD_TESTING)
-  add_executable(BackpropTests BackpropTests.cpp)
+  add_executable(BackpropTests tests/BackpropTests.cpp)
   target_link_libraries(BackpropTests PRIVATE EMNISTCore)
   add_test(NAME BackpropGradients COMMAND BackpropTests)
 endif()

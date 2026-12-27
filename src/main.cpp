@@ -1,11 +1,8 @@
-// EMNIST Project.cpp : Defines the entry point for the application.
-//
-
-#include "EMNIST Project.h"
 #include "Backprop.h"
 #include "ConvNN.h"
 #include "DataManip.h"
 #include "Model.h"
+#include "ModelPresets.h"
 #include "StandardNN.h"
 
 #include <algorithm>

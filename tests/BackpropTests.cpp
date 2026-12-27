@@ -1,7 +1,7 @@
 #include "Backprop.h"
-#include "EMNIST Project.h"
 #include "LetterCanvas.h"
 #include "Model.h"
+#include "ModelPresets.h"
 
 #include <algorithm>
 #include <cmath>
