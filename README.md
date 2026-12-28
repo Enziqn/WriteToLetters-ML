@@ -2,13 +2,18 @@
 
 I built this small C++20 demo to turn hand-drawn letters into text. Draw a letter, press **Enter**, and the program prints its best guess in the console.
 
+I implemented the neural network and backpropagation from scratch in C++ using calculus and linear algebra.
+
 ![The letter pad showing a hand-drawn L on a 28 × 28 grid with the compact model selected](docs/letter-pad.png)
 
 ## How to use it
 
-The [pretrained model](models/compact.bin) runs without the dataset. On Windows, install Visual Studio 2022 with **Desktop development with C++**, CMake, and Ninja. Open x64 Developer PowerShell in the project folder.
+The [pretrained model](models/compact.bin) runs without the dataset. On Windows, install Git and Visual Studio 2022 with **Desktop development with C++**, CMake, and Ninja. Open x64 Developer PowerShell in the folder where you want to keep the project.
 
 ```powershell
+git clone https://github.com/Enziqn/WriteToLetters-ML.git
+cd WriteToLetters-ML
+
 cmake --preset x64-release
 cmake --build out/build/x64-release
 ctest --test-dir out/build/x64-release --output-on-failure
@@ -51,6 +56,8 @@ The program saves the model with the highest validation accuracy. `models/compac
 ## Compact baseline
 
 I trained the [compact model](include/ModelPresets.h) with the settings above. It uses two convolution blocks with 16 and 32 filters, ReLU, and 2 × 2 max pooling. The classifier has 64 hidden neurons and 26 Softmax outputs.
+
+I chose the compact model because it got five more letters right than the wide model on the same 410 validation images and used about a quarter as many multiply-add operations per image.
 
 | Evaluation | Accuracy | Correct predictions |
 | --- | ---: | ---: |
